@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="NEXUS ML Studio — an interactive MATH 461 machine learning laboratory by Kaifa Shareef, BZU CASPAM.">
+<title>NEXUS ML Studio | MATH 461</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="#overview" aria-label="NEXUS ML Studio home"><span class="brand-mark">N<span>×</span></span><span><b>NEXUS</b><small>ML STUDIO / MATH 461</small></span></a>
+  <div class="top-meta"><span class="live-dot"></span> INTERACTIVE LEARNING ENVIRONMENT <span class="top-divider"></span> FALL 2026</div>
+  <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">◐</button><a class="repo-link" href="https://github.com/Kaifa786" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</header>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="profile-mini"><div class="avatar">KS</div><div><b>Kaifa Shareef</b><small>BS Mathematics · Semester VII</small></div></div>
+  <div class="side-label">WORKSPACE</div>
+  <nav id="mainNav" class="main-nav">
+    <button class="nav-item active" data-view="overview"><span>◈</span> Command Center</button>
+    <button class="nav-item" data-view="foundations"><span>⌘</span> Foundations & Data</button>
+    <button class="nav-item" data-view="supervised"><span>◉</span> Supervised Learning</button>
+    <button class="nav-item" data-view="unsupervised"><span>⠿</span> Unsupervised Learning</button>
+    <button class="nav-item" data-view="visuals"><span>⬡</span> 2D / 3D Observatory</button>
+    <button class="nav-item" data-view="animation"><span>▷</span> Animation Lab</button>
+    <button class="nav-item" data-view="simulation"><span>∑</span> Simulation Lab</button>
+    <button class="nav-item" data-view="whatif"><span>↗</span> What-if Playground</button>
+    <button class="nav-item" data-view="compare"><span>⇄</span> Model Workbench</button>
+    <button class="nav-item" data-view="artifacts"><span>▦</span> Digital Artifacts</button>
+    <button class="nav-item" data-view="project"><span>⌁</span> Semester Project</button>
+    <button class="nav-item" data-view="python"><span>⌘</span> Python Lab</button>
+    <button class="nav-item" data-view="datasets"><span>▤</span> Dataset Repository</button>
+    <button class="nav-item" data-view="assessment"><span>✓</span> Assessment Centre</button>
+    <button class="nav-item" data-view="about"><span>◎</span> About & References</button>
+  </nav>
+  <div class="sidebar-foot"><div class="progress-head"><span>LEARNING PROGRESS</span><b id="progressLabel">0%</b></div><div class="progress-track"><i id="progressFill"></i></div><small id="progressDetail">0 of 19 concepts explored</small></div>
+</aside>
+<main id="mainContent" class="main-content" tabindex="-1">
+<section class="welcome-strip"><span>CASPAM / BAHAUDDIN ZAKARIYA UNIVERSITY</span><span>INDIVIDUAL ACADEMIC PROJECT <i>●</i> MATH 461</span></section>
+<div id="viewRoot"></div>
+<footer class="footer"><span>NEXUS ML STUDIO <b>·</b> BUILT FOR LEARNING THROUGH EXPERIMENTATION</span><span>© 2026 KAIFA SHAREEF · BZU CASPAM</span></footer>
+</main>
+</div>
+<button class="chat-launch" id="chatLaunch" aria-label="Open ML tutor"><span>✳</span><i>ML TUTOR</i></button>
+<section class="chat-panel" id="chatPanel" aria-label="NEXUS course tutor" hidden>
+  <div class="chat-head"><div><b>✳ NEXUS AI TUTOR</b><small>Course-aware learning assistant · Offline</small></div><button id="chatClose" aria-label="Close tutor">×</button></div>
+  <div class="chat-suggestions"><button data-prompt="Explain gradient descent simply">Gradient descent</button><button data-prompt="What is overfitting?">Overfitting</button><button data-prompt="Compare PCA and k-means">PCA vs k-means</button></div>
+  <div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Hello! I can explain MATH 461 concepts, formulas, algorithms and the experiments in this studio. Ask me a question.</div></div>
+  <form id="chatForm" class="chat-form"><input id="chatInput" autocomplete="off" placeholder="Ask about an ML concept…" aria-label="Ask the ML tutor"><button type="submit">Send ↗</button></form>
+  <small class="chat-disclaimer">Educational assistant with local topic-based responses. No external AI API is used.</small>
+</section>
+<script src="js/core.js"></script><script src="js/labs.js"></script><script src="js/app.js"></script>
+</body></html>

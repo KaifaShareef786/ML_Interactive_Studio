@@ -1,0 +1,211 @@
+[
+  [
+    "Introduction to Machine Learning",
+    "Foundations",
+    "Learn how systems discover patterns from examples and make data-driven predictions.",
+    "Machine learning builds a function fθ that maps input features x to an output ŷ. Training selects parameters θ to minimize a loss on observed examples.",
+    "Supervised, unsupervised and reinforcement learning; generalization; training versus inference.",
+    "A model learns patterns from examples rather than relying only on manually written rules.",
+    "Use ML when patterns are too complex to encode directly and representative data is available.",
+    "Medical triage support, demand forecasting, text classification and quality monitoring.",
+    "A model can memorize training examples and fail on unseen data; data quality and evaluation matter."
+  ],
+  [
+    "Mathematical Foundations",
+    "Foundations",
+    "Connect vectors, matrices, probability, statistics, calculus and optimization to model learning.",
+    "Vectors represent observations; matrices organize datasets; derivatives describe change; probability models uncertainty; optimization minimizes an objective.",
+    "Vector x∈Rⁿ; dot product x·w; mean μ=(1/n)Σxᵢ; variance σ²=(1/n)Σ(xᵢ−μ)²; gradient descent θ←θ−η∇J(θ).",
+    "For x=(2,3) and w=(4,1), x·w=2×4+3×1=11.",
+    "Use linear algebra for representations, probability for uncertainty and calculus for parameter updates.",
+    "Feature scaling changes distance and optimization geometry. Try standardizing data before distance-based learning.",
+    "Incorrect assumptions, outliers and poor scaling can distort mathematical results."
+  ],
+  [
+    "Data Representation",
+    "Foundations",
+    "Represent observations as rows, features as columns, and targets as labels.",
+    "A dataset is commonly represented by X∈Rⁿˣᵖ and target y. Each row is an observation; each column is a feature.",
+    "Numerical, categorical, ordinal, text, image and time-series representations.",
+    "A student record might contain attendance, study hours and assignment score as features, with final outcome as target.",
+    "Choose a representation that preserves useful information and matches the algorithm.",
+    "Tabular business data, images, documents and sensor streams.",
+    "Encoding can introduce misleading order; missing values and leakage must be handled."
+  ],
+  [
+    "Scikit-learn Workflow",
+    "Foundations",
+    "Understand a reproducible machine-learning workflow using estimators, transformers and pipelines.",
+    "A typical workflow separates train/test data, fits preprocessing only on training data, trains an estimator and evaluates held-out predictions.",
+    "fit, transform, fit_transform, predict, predict_proba, Pipeline, ColumnTransformer, cross-validation.",
+    "StandardScaler followed by LogisticRegression can be wrapped in a Pipeline.",
+    "Use pipelines to reduce leakage and make experiments repeatable.",
+    "Classification, regression, clustering and preprocessing.",
+    "The library does not remove the need to validate assumptions or inspect data."
+  ],
+  [
+    "Data Acquisition & Web Scraping",
+    "Foundations",
+    "Learn how data is collected, documented and checked before modeling.",
+    "Acquisition turns a real-world question into a documented dataset with provenance, permissions and collection rules.",
+    "CSV/JSON/API, HTML parsing, pagination, rate limits, robots policies, timestamps and source metadata.",
+    "A public CSV can be loaded, checked for schema and stored with source and retrieval date.",
+    "Use APIs or permitted public datasets; respect access policies and licenses.",
+    "Open government data, public research repositories and permitted web data.",
+    "Scraped data may be biased, stale, incomplete or restricted by terms and licenses."
+  ],
+  [
+    "Data Wrangling & Preprocessing",
+    "Foundations",
+    "Clean missing values, duplicates, inconsistent formats and outliers.",
+    "Preprocessing applies transformations to X while preserving train/test separation. Missingness and outliers should be investigated, not blindly removed.",
+    "Imputation, scaling, encoding, deduplication, train/test split and leakage prevention.",
+    "For [2, 4, missing, 8], mean imputation uses (2+4+8)/3=4.67.",
+    "Fit preprocessing on training data, then apply the same transformation to validation/test data.",
+    "Customer tables, sensor data, transaction records and survey datasets.",
+    "A cleaning decision can remove meaningful information or encode bias."
+  ],
+  [
+    "Feature Engineering",
+    "Foundations",
+    "Create informative variables that make patterns easier for models to learn.",
+    "A feature map φ transforms raw data x into a representation φ(x) that may expose useful structure.",
+    "Ratios, interactions, date parts, aggregation, one-hot encoding and domain-informed transformations.",
+    "Units per day = total units / number of days; this may be more informative than total units alone.",
+    "Engineer features from domain knowledge and verify improvement using held-out validation.",
+    "Demand prediction, fraud detection, churn analysis and forecasting.",
+    "Features must be available at prediction time; future information causes leakage."
+  ],
+  [
+    "Model Training & Validation",
+    "Foundations",
+    "Train models fairly and estimate how well they generalize to unseen observations.",
+    "Training minimizes empirical risk; validation supports model selection; the test set estimates final generalization.",
+    "Train/validation/test split, k-fold CV, bias-variance, overfitting, underfitting and metrics.",
+    "A 80/20 split reserves 20% of observations for final evaluation.",
+    "Use stratification for imbalanced classification and time-aware splits for temporal data.",
+    "Any predictive modeling workflow.",
+    "A single split can be unstable; repeated experiments and leakage checks are important."
+  ],
+  [
+    "k-Nearest Neighbors (kNN)",
+    "Supervised",
+    "Predict a label or value using the closest training observations.",
+    "For query x, find the k points with smallest distance and aggregate their labels or values.",
+    "d(x,z)=√Σⱼ(xⱼ−zⱼ)²; classification uses majority vote; regression uses a neighborhood average.",
+    "If the three nearest labels are A, A, B, the predicted class is A.",
+    "Change k, distance metric and query position to observe decision regions.",
+    "Recommendation, pattern recognition and small tabular datasets.",
+    "Sensitive to scaling, irrelevant features, noise and large datasets."
+  ],
+  [
+    "Naive Bayes",
+    "Supervised",
+    "Classify observations using Bayes' theorem and a conditional-independence assumption.",
+    "P(C|x) ∝ P(C)∏ⱼP(xⱼ|C). Choose the class with the largest posterior probability.",
+    "Prior, likelihood, evidence, posterior, Gaussian/Multinomial/Bernoulli variants.",
+    "If P(spam)=0.4, P(word|spam)=0.8, P(word|ham)=0.1, the unnormalized scores are 0.32 and 0.06.",
+    "Change class priors and feature likelihoods to see posterior scores shift.",
+    "Text classification, document filtering and fast baseline models.",
+    "The conditional-independence assumption is often unrealistic; probability calibration may be weak."
+  ],
+  [
+    "Linear Regression",
+    "Supervised",
+    "Fit a linear relationship to predict a continuous target.",
+    "ŷ=β₀+β₁x; ordinary least squares minimizes J(β)=Σ(yᵢ−ŷᵢ)²/n.",
+    "Slope, intercept, residual, MSE, gradient descent and R².",
+    "For points (1,3),(2,5), the exact line is ŷ=1+2x.",
+    "Adjust noise, sample size and learning rate; inspect slope and residuals.",
+    "Price, demand and trend estimation when a linear approximation is useful.",
+    "Outliers and nonlinear relationships can strongly affect the fit."
+  ],
+  [
+    "Logistic Regression",
+    "Supervised",
+    "Estimate class probabilities using a logistic link function.",
+    "p(y=1|x)=σ(z)=1/(1+e⁻ᶻ), where z=β₀+βᵀx; classify using a chosen threshold.",
+    "Sigmoid, log-odds, cross-entropy, decision threshold and regularization.",
+    "At z=0, σ(z)=0.5; increasing z raises the positive-class probability.",
+    "Move the threshold and coefficients to see how classifications and precision/recall trade off.",
+    "Binary classification, risk scoring and interpretable baselines.",
+    "A linear decision boundary may underfit complex patterns; threshold choice depends on costs."
+  ],
+  [
+    "Support Vector Machines (SVM)",
+    "Supervised",
+    "Find a separating boundary with a large margin between classes.",
+    "A linear SVM solves a margin-based optimization problem; support vectors determine the boundary. Kernels allow nonlinear boundaries.",
+    "Margin, support vectors, hinge loss, C and kernel functions.",
+    "For a separating hyperplane wᵀx+b=0, signed margin is y(wᵀx+b).",
+    "Change C and kernel settings to observe margin and boundary flexibility.",
+    "Text classification, image features and medium-sized structured datasets.",
+    "Scaling matters; kernel SVMs can be expensive on large datasets."
+  ],
+  [
+    "Decision Trees",
+    "Supervised",
+    "Split data into increasingly homogeneous groups using feature-based rules.",
+    "At each node choose a split that reduces impurity, such as Gini or entropy.",
+    "Gini=1−Σpₖ²; entropy=−Σpₖlog₂pₖ; information gain.",
+    "A node with class proportions 0.5/0.5 has Gini 0.5; a pure node has Gini 0.",
+    "Change maximum depth and split criterion; inspect tree complexity.",
+    "Rule-based classification and nonlinear tabular patterns.",
+    "Deep trees overfit and can be unstable to small data changes."
+  ],
+  [
+    "Random Forests",
+    "Supervised",
+    "Combine many randomized decision trees to improve predictive stability.",
+    "Each tree is trained on a bootstrap sample with random feature subsets; classification aggregates votes and regression averages outputs.",
+    "Bootstrap aggregation, feature subsampling, vote/mean aggregation and out-of-bag estimation.",
+    "If 7 of 10 trees vote positive, the forest vote proportion is 0.7.",
+    "Change number of trees and maximum depth to study stability and complexity.",
+    "Tabular classification, risk estimation and feature ranking.",
+    "Less interpretable than a single tree; extrapolation in regression is limited."
+  ],
+  [
+    "Principal Component Analysis (PCA)",
+    "Unsupervised",
+    "Project correlated features onto directions that preserve maximum variance.",
+    "Center/scale X, compute covariance or SVD, sort eigenvectors by eigenvalue and project onto leading components.",
+    "Covariance Σ=(1/(n−1))XᵀX; eigenpairs Σv=λv; explained variance ratio.",
+    "The first principal component is the direction of greatest variance in the centered data.",
+    "Change retained components and scaling; inspect explained variance and reconstruction loss.",
+    "Compression, visualization, denoising and preprocessing.",
+    "PCA is linear and variance is not always the same as predictive usefulness."
+  ],
+  [
+    "Manifold Learning: MDS, Isomap & LLE",
+    "Unsupervised",
+    "Explore nonlinear low-dimensional structure in high-dimensional observations.",
+    "MDS preserves pairwise distances; Isomap uses geodesic distances on a neighborhood graph; LLE preserves local reconstruction weights.",
+    "Pairwise distance, neighborhood graph, geodesic distance and low-dimensional embedding.",
+    "A Swiss-roll surface is two-dimensional intrinsically but embedded in three-dimensional space.",
+    "Change neighborhood size and method to see how local/global structure changes.",
+    "Exploratory visualization of complex data.",
+    "Sensitive to neighborhood choices, noise and disconnected graphs; embeddings can distort distances."
+  ],
+  [
+    "k-Means Clustering",
+    "Unsupervised",
+    "Partition observations into k groups around learned centroids.",
+    "Minimize within-cluster sum of squares: ΣᵢΣₓ∈Cᵢ||x−μᵢ||². Alternate assignment and centroid update.",
+    "Centroid, Euclidean distance, initialization, inertia and convergence.",
+    "For points 2 and 4 on a line, their centroid is (2+4)/2=3.",
+    "Change k, initialization and noise; observe assignments and centroid movement.",
+    "Customer segmentation, exploratory grouping and vector quantization.",
+    "Requires k, favors roughly spherical clusters and is sensitive to scaling/outliers."
+  ],
+  [
+    "Face Detection Pipeline",
+    "Integrated application",
+    "Understand a classical candidate-window detection pipeline and its limitations.",
+    "A detector scans image windows at multiple scales, computes features and scores candidates, then suppresses overlapping detections.",
+    "Image pyramid, sliding window, feature descriptor, classifier score and non-maximum suppression.",
+    "A candidate is retained when its score exceeds a threshold; overlapping boxes can be reduced by IoU-based suppression.",
+    "Change detection threshold and window size in the educational demo.",
+    "Computer vision interfaces and image-analysis pipelines.",
+    "This teaching demo uses synthetic candidate windows, not a production face-recognition system."
+  ]
+]
